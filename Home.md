@@ -60,15 +60,15 @@ when the grain model, the cross sections, or the band edges change.
 Python 3 with `numpy`, `scipy`, `h5py` and `astropy` (the last only for reading the ATLAS9 FITS
 files).
 
-The input data is not in the repository and has to be fetched from the sources below and arranged
-as in [Input layout](#input-layout):
+The grain model is committed as `Draine_dust.txt`. The stellar data is not in the repository and
+has to be fetched from the sources below and arranged as in [Input layout](#input-layout):
 
 | Input | Source |
 |---|---|
 | Stellar evolutionary tracks and SN ejecta | PARSEC v2.0 (Nguyen et al. 2022; Costa et al. 2025) |
 | Hot model atmospheres | OSTAR2002 and BSTAR2006, computed with TLUSTY (Lanz & Hubeny 2003, 2007) |
 | Cool model atmospheres | ATLAS9 in the CDBS `ck*.fits` distribution (Castelli & Kurucz 2003) |
-| Grain model | The Draine (2003) renormalisation of Weingartner & Draine (2001), saved as `Draine_dust.txt` |
+| Grain model | The Draine (2003) renormalisation of Weingartner & Draine (2001), committed as `Draine_dust.txt` |
 
 ---
 
@@ -84,7 +84,7 @@ Supernovae/all_ejecta/**/*_total_ejecta.dat   total yields, same stem
 Radiation/OSTAR2002/**/*.flux, *.13           TLUSTY, hot
 Radiation/BSTAR2006/**/*.flux                 TLUSTY, cooler
 Radiation/ATLAS9/**/ck*.fits                  ATLAS9 / CDBS
-Draine_dust.txt                               for Band_opacities.py only
+Draine_dust.txt                               committed here, for Band_opacities.py
 ```
 
 The scripts create `Winds_Radiation/`, `Feedback/` and `Final/` themselves.
@@ -358,6 +358,9 @@ read.
 
 ## Gotchas
 
+- **The grain table loses two rows on read.** The published Draine table repeats two wavelengths
+  around 0.0795 um, which break its monotonic ordering; the loader drops them and says so. That is
+  expected, not a sign of a damaged file.
 - **Paths are hardcoded.** All four scripts take their input and output directories from constants
   at the top of the file, and must be run from the directory that holds the input tree.
 - **The scripts are order-dependent and do not check that.** `Interpolation.py` reads what
